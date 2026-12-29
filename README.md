@@ -54,6 +54,6 @@ J. Phys. A **27** (1994), 2197–2211.
 
 ## Research preprint
 
-- [Published preprint v1.0](https://doi.org/10.5281/zenodo.25767443) and [concept DOI](https://doi.org/10.5281/zenodo.25767442).
-- [Manuscript archive](paper/README.md) and [exact owner-verified source](https://github.com/gpartin/LeanBackflowDerivation/tree/fe6b871616623a20063995fe6706092e2b360f13).
+- [Published preprint v1.1](https://doi.org/10.5281/zenodo.25770393), [previous v1.0](https://doi.org/10.5281/zenodo.25767443), and [concept DOI](https://doi.org/10.5281/zenodo.25767442).
+- [Manuscript archive](paper/README.md) and [exact owner-verified source](https://github.com/gpartin/LeanBackflowDerivation/tree/295f968139b947175e52c32c5e420bd67a734324).
 - Preprint reports the owner-verified mathematical scope, not LeanPool acceptance, peer review, or experimental confirmation.
