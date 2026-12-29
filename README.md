@@ -26,6 +26,13 @@ an exact periodic free tangent history. It leaves open an infinite-line
 continuum backflow bound, a Born-density identification, and nonlinear
 finite-amplitude backflow with regulator response.
 
+The same packet also has conserved total spatial intensity, exactly 41/25 in
+the spatial average. At the first committed tick, Lean proves that its
+four-slice regional intensity and normalized regional intensity both rise
+while the selected plane current is negative. This is an independent spatial
+intensity statement for one finite tick. The phase-charge transfer theorem
+continues through sixteen ticks.
+
 ## Verification
 
 Run `python verify.py` with the pinned Lean toolchain. The script builds every

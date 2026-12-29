@@ -1,3 +1,3 @@
 module
 
-public import LeanBackflowDerivation.Interference
+public import LeanBackflowDerivation.Intensity

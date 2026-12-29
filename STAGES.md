@@ -13,6 +13,10 @@
    each occupied mode by itself has a strictly positive forward current.
    Treat spatial intensity and native matter phase charge as separate
    observables unless a further identity is proved.
+4. Use the native Fourier Parseval identity to prove exact, positive total
+   spatial intensity at every tick. Derive the spatial interference term on
+   the same four-slice region, then prove its normalized intensity rises on
+   the first tick while the action current points backward.
 
 The observable is a per-transverse-site current and regional time-link
 matter charge on a periodic free transverse tangent sector. C19Core is
