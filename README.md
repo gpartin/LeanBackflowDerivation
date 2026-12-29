@@ -1,0 +1,38 @@
+# Quantum backflow at native C19 ticks
+
+This Lean development exhibits two-mode quantum backflow on the free transverse
+tangent branch of the unchanged C19 action. It uses the quantum speed-limit
+development's periodic packet synthesis, Wigner's positive-frequency root, and
+C19Core's oriented matter bond current.
+
+The two occupied modes each carry positive current through every plane when
+prepared alone. Their coherent superposition carries negative current across a
+fixed plane. The theorem certifies both cuts of the periodic slab and connects
+the signed flux to its change in staggered matter phase charge. All fluxes and
+charges are stated per transverse site.
+
+## Main declarations
+
+| Declaration | Result |
+| --- | --- |
+| `full_action_derivative` | The two-mode line is a matter first variation of the reciprocal centered update. The regulator first variation is zero on this free branch. |
+| `plane_flux_is_action_flux` | The scalar current equals the oriented C19 face-and-edge bond flux across the plane. |
+| `forward_modes_at_tick` | Both occupied modes have positive individual current at every tick. |
+| `backflow_weight_iff` | The initial current reverses precisely when the fast-mode weight lies strictly between `sqrt(2) / 2` and `1`. |
+| `compact_interval_backflow` | At step size `1 / 1000000`, the right-cut signed transfer is at most `-N h / 8` and slab charge rises by at least `N h` for every `N ≤ 16`. |
+
+The regional observable is the native staggered phase charge. The result concerns
+an exact periodic free tangent history. It leaves open an infinite-line
+continuum backflow bound, a Born-density identification, and nonlinear
+finite-amplitude backflow with regulator response.
+
+## Verification
+
+Run `python verify.py` with the pinned Lean toolchain. The script builds every
+owner module and checks all compiled declarations against the standard Lean
+axiom allowlist. The sign bounds come from exact character identities and
+analytic estimates, without trajectory simulation.
+
+The continuum precedent is A. J. Bracken and G. F. Melloy,
+[Probability backflow and a new dimensionless quantum number](https://doi.org/10.1088/0305-4470/27/6/040),
+J. Phys. A **27** (1994), 2197–2211.
