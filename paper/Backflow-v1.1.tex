@@ -1,0 +1,167 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,xcolor,graphicx,hyperref}
+\definecolor{labblue}{HTML}{214761}
+\definecolor{labteal}{HTML}{2D6F73}
+\hypersetup{colorlinks=true,linkcolor=labblue,citecolor=labteal,urlcolor=labteal}
+\setlength{\emergencystretch}{4em}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\draft}{\begin{center}\color{labteal}\fbox{\textbf{PREPRINT --- Owner proof verified; not peer reviewed}}\end{center}}
+
+\hypersetup{pdftitle={Quantum Backflow at Native Ticks in a Reciprocal Cubic Lattice},pdfauthor={Greg D. Partin}}
+\title{\textbf{Quantum Backflow at Native Ticks in a Reciprocal Cubic Lattice}\\[4pt]\large Exact two-mode current reversal and finite-interval phase-charge balance in Lean 4}
+\author{Greg D. Partin\\Emergent Physics Lab, Los Angeles, California, USA\\
+\href{https://orcid.org/0009-0004-0327-6528}{ORCID 0009-0004-0327-6528}}
+\date{December 29, 2026 \quad Version 1.1}
+\begin{document}
+\maketitle
+\draft
+\begin{abstract}
+A two-mode wave packet in the free transverse first variation of a reciprocal cubic lattice update has strictly positive individual mode currents, but negative coherent current across one selected plane. An exact character identity identifies an open interval of relative amplitudes exhibiting reversed initial current. Analytic estimates certify both cuts of a periodic slab for sixteen committed ticks at a specified stable step, and the discrete continuity identity links signed transfer to increase of staggered matter phase charge. An initial version certified one specimen. Version 1.1 adds exact spatial-intensity conservation for that specimen, a regional intensity increase on the first committed tick, a non-singleton weight window with persistent reversed current, and quantitative bounds relating staggered phase charge to scaled spatial intensity. The result concerns an exact prepared periodic free tangent history, not a continuum backflow bound, a Born-density identification, or nonlinear finite-amplitude backflow. The owner Lean build and declaration audit passed at the pinned public source revision; no LeanPool submission or peer review is claimed.
+\end{abstract}
+\noindent\textbf{Keywords:} quantum backflow; interference; periodic lattice; oriented current; staggered phase charge; Lean 4.
+\section{Native model and scope}
+We use the unchanged reciprocal two-field cubic lattice action, with $\Psi_i,\chi_i\in\C^3$, six face neighbors of weight 2 and twelve edge neighbors of weight 1. For the set $D$ of these 18 nonzero offsets, write
+\begin{align*}
+(\mathcal L f)_i&=\sum_{v\in D}w_v(f_i-f_{i+v}),&
+\rho_{\Psi,i}&=\norm{\Psi_i}^2,\quad \rho_{\chi,i}=\norm{\chi_i}^2,\\
+W_i&=\chi_i\times\Psi_i,&G_i&=(\mathcal L W)_i,\quad H_i=(\mathcal L\chi)_i .
+\end{align*}
+In native units, with vacuum magnitude 19 and equal kinetic weights, the accelerations are
+\begin{align*}
+ A_{\Psi,i}&=-(\rho_{\Psi,i}+\rho_{\chi,i})\Psi_i
+ -\frac{2}{19^2}G_i\times\overline{\chi_i},\\
+ A_{\chi,i}&=-\left[\rho_{\Psi,i}+\frac{3(\rho_{\chi,i}-361)^5}{19^8}\right]\chi_i
+ -\frac{2}{19^2}\overline{\Psi_i}\times G_i-2H_i.
+\end{align*}
+The centered native update is $q_{n+2}=2q_{n+1}-q_n+h^2 A(q_{n+1})$ for either field. Each result below works in its own explicitly prepared sector of this update, not in arbitrary solutions of the nonlinear action. The formalization is a calculation inside a proposed model; no empirical validation of the model follows.
+
+\section{A prepared two-mode history}
+The native packet is periodic on the eight-site axial quotient \(\Z/8\Z\), constant on each transverse plane. The two occupied spatial characters have indices \(-1\) and \(-2\), with the negative spatial exponent corresponding to the source's positive temporal phase convention. For step \(h\) in the stable band \(h>0,\ 425h^2<4\), set
+\[
+ R_h(k)=\exp\!\left(\ii\arccos(1-h^2K(k)/2)\right),\quad
+ \varphi_k(x)=e^{2\pi\ii kx/8}.
+\]
+Here \(K(k)\) is the native squared transverse rate evaluated on the axial mode. The single prepared line is
+\[
+ u_n(x)=\varphi_{-1}(x)R_h(-1)^n
+   -\tfrac45\varphi_{-2}(x)R_h(-2)^n .
+\]
+The second transverse matter component is zero. The \code{full\_action\_derivative} theorem in \code{Packet.lean} shows that this exact line is the first derivative of the full centered reciprocal update with respect to a real preparation parameter at zero. The regulator first derivatives vanish in all three components on this free branch. This is a tangent theorem, not a nonlinear finite-amplitude trajectory.
+
+Reduction of the oriented stencil yields the exact centered recurrence
+\[
+ u_{n+2}(x)=2u_{n+1}(x)-u_n(x)+h^2
+ \big[-361u_{n+1}(x)+12(u_{n+1}(x+1)+u_{n+1}(x-1)-2u_{n+1}(x))\big].
+\]
+It is important that the packet is evolved by the recurring native root rather than a prescribed continuum motion.
+
+\section{Current and regional charge}
+For complex amplitudes \(a,b\), write \(c(a,b)=\operatorname{Im}(\overline a b)\). The native current through the plane between slices \(x\) and \(x+1\) and staggered phase charge are
+\[
+ J_n(x)=-12c(u_n(x),u_n(x+1)),\qquad
+ q_n(x)=c(u_n(x),u_{n+1}(x))/h.
+\]
+The spatial factor 12 is not a fit: in the selected normal direction there is one face of weight 2 and four edges of weight 1, contributing 6, and both directed orientations are counted. The theorem \code{plane\_flux\_is\_action\_flux} identifies the scalar current with the oriented face-and-edge bond flux of the action, per transverse site. The native time-link continuity identity is
+\[
+ q_{n+1}(x)-q_n(x)=h[J_{n+1}(x-1)-J_{n+1}(x)].
+\]
+Let \(Q_n=q_n(5)+q_n(6)+q_n(7)+q_n(0)\) be the charge in the periodic slab. The source proves
+\[
+ Q_{n+1}-Q_n=h[J_{n+1}(4)-J_{n+1}(0)].
+\]
+Both boundary cuts therefore matter: a negative right-cut current and a positive left-cut current count as inward transfer. The native staggered phase charge is not identified with a Born probability density.
+
+\section{Two forward modes and one reverse current}
+The theorem \code{forward\_modes\_at\_tick} establishes a strictly positive current at every site and tick for either occupied character prepared alone, for each stable step. Yet for the coherent initial line \(\varphi_{-1}-w\varphi_{-2}\), the right-cut current is exactly
+\[
+ J_0(0)=-12(1-w)(w-\sqrt2/2).
+\]
+The source proves the exact equivalence \(J_0(0)<0\) if and only if \(\sqrt2/2<w<1\). At \(w=4/5\), it follows that the right-cut current is less than \(-1/5\), and the left-cut current exceeds \(1\). This is an interference mechanism in the native oriented current, not an inference from Wigner negativity. The familiar continuum precedent is probability backflow \cite{comparison}; the present result has different hypotheses and observables.
+
+\section{Certified finite interval}
+The exact root identities imply \(\|R_h(k)-1\|\le21h\), and telescoping gives
+\[
+ \|u_n(x)-u_0(x)\|\le38nh,\quad
+ |J_n(x)-J_0(x)|\le1824nh.
+\]
+For the specimen \(h=10^{-6}\), and all integer \(0\le n\le16\), the theorem \code{sustained\_cuts} establishes simultaneously
+\[
+ J_n(0)\le-1/8,\qquad J_n(4)\ge7/8.
+\]
+Define the actual signed transfer at committed ticks \(T_N(x)=h\sum_{n=0}^{N-1}J_{n+1}(x)\). Summation of the native continuity identity yields
+\[
+ Q_N-Q_0=T_N(4)-T_N(0).
+\]
+Thus the formal \code{compact\_interval\_backflow} theorem states, for every natural \(N\le16\),
+\[
+ T_N(0)\le-Nh/8,\qquad Q_N-Q_0\ge Nh .
+\]
+No numerical trajectory is required; each inequality follows from exact character algebra and analytic bounds. The sign is strict for \(N>0\). These are per-transverse-site native dimensionless quantities, not calibrated measurements of particle probability transport.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{Backflow-illustration.png}
+\caption{Original mathematical illustration of the exact initial-current polynomial and the two certified inward slab currents at the specimen step. The right panel is schematic, not a simulated trajectory or experimental observation.}
+\end{figure}
+\section{A spatial-intensity readout and an open weight window}
+Version 1.1 preserves the foregoing specimen and adds a separate spatial observable. Write
+\[
+ I_n=\tfrac18\sum_x |u_n(x)|^2,\quad
+ P_n=\sum_{x\in\{5,6,7,0\}}|u_n(x)|^2 .
+\]
+The periodic packet Parseval identity gives $I_n=41/25$ for every tick of the specimen, independently of its phase rotation. Theorems \code{total\_intensity\_exact}, \code{regional\_intensity\_rises\_first\_tick}, and \texttt{\footnotesize normalized\_regional\_intensity\_rises\_first\_tick} establish $P_1>P_0$ and $P_1/(8I_1)>P_0/(8I_0)$ at the specimen step, concurrently with negative right-cut current. This does not assert monotone regional intensity across the sixteen ticks.
+
+For a real weight $w$, replace $4/5$ in the prepared line by $w$. Denote the resulting line $u_n^{(w)}$, its oriented current $J_n^{(w)}$ and regional time-link charge $Q_n^{(w)}$. The exact native recurrence and full-action first variation still hold for this changed preparation. At every stable step,
+\[
+ |u_n^{(w)}(x)-u_n(x)|=|w-4/5|,\qquad
+ |J_n^{(w)}(x)-J_n(x)|\le48|w-4/5|
+\]
+where the current comparison assumes $0\le w\le1$. At $h=10^{-6}$, \code{weighted\_sustained\_cuts} certifies
+\[
+ \frac{799}{1000}<w<\frac{801}{1000},\quad n\le16
+ \quad\Longrightarrow\quad
+ J_n^{(w)}(0)\le-1/16,\quad J_n^{(w)}(4)\ge1/2 .
+\]
+The committed right-cut transfer for $N\le16$ is at most $-Nh/16$ (\code{weighted\_interval\_backflow}). The exact weighted regional continuity law also holds. The theorem \code{weighted\_both\_effects} combines these strict negative currents through tick 16 with a strictly increasing regional spatial intensity on the first committed tick for every weight in the open interval.
+
+\section{Quantitative charge--intensity comparison}
+Let $R_s=R_h(-1)$, $R_f=R_h(-2)$, and $d_n(x)=u_{n+1}^{(w)}(x)-R_su_n^{(w)}(x)$. By exact character algebra, the residual is
+\[
+ d_n(x)=-w\varphi_{-2}(x)R_f^n(R_f-R_s),\qquad
+ |d_n(x)|=|w||R_f-R_s|.
+\]
+The identity \code{charge\_intensity\_identity} yields, with $h>0$,
+\[
+ q_n^{(w)}(x)-\frac{\operatorname{Im}R_s}{h}|u_n^{(w)}(x)|^2
+ =\frac{\operatorname{Im}(\overline{u_n^{(w)}(x)}d_n(x))}{h}.
+\]
+For $0\le w\le1$, the site-wise difference is bounded by
+$2w|R_f-R_s|/h$. Summing the four sites of the same slab gives
+\[
+ \left|Q_n^{(w)}-\frac{\operatorname{Im}R_s}{h}P_n^{(w)}\right|
+ \le\frac{8w|R_f-R_s|}{h}.
+\]
+This is the theorem \code{weighted\_regional\_readout\_error}, valid at every stable step and tick. The scale and nonzero residual are explicit; the two readouts are not equated. No probability normalization or Born-density interpretation is assumed.
+
+\section{Scope and status}
+The result establishes a concrete, finite periodic free tangent history with two individually forward modes but coherent backward net current through one selected cut. It also gives the balance of a signed transport observable over an explicit finite interval. The new weight window makes the sign result robust to changes of preparation within that stated interval. The first-tick intensity theorem and the uniform residual bound give additional, independent observables, without treating the full sixteen-tick charge transfer as a sixteen-tick intensity theorem. It does not identify the native phase charge with a Born density, prove an infinite-line continuum backflow constant or bound, or establish nonlinear finite-amplitude backflow involving regulator response. No physical or experimental validation of the proposed lattice model is asserted.
+
+\section{Formal source and reproducibility}
+The immutable public owner proof is \href{https://github.com/gpartin/LeanBackflowDerivation/tree/295f968139b947175e52c32c5e420bd67a734324}{revision 295f968139b947175e52c32c5e420bd67a734324}. The scope is recorded in the pinned \href{https://github.com/gpartin/LeanBackflowDerivation/blob/295f968139b947175e52c32c5e420bd67a734324/README.md}{README} and \href{https://github.com/gpartin/LeanBackflowDerivation/blob/295f968139b947175e52c32c5e420bd67a734324/STAGES.md}{STAGES}. The \href{https://github.com/gpartin/LeanBackflowDerivation/actions/runs/52615434827}{hosted proof job} passed the owner verification script at that revision: it builds every owner module and checks the compiled declarations for expected standard Lean axioms and unsafe declarations. The proof chain consists of \code{Packet.lean}, \code{Current.lean}, \code{Initial.lean}, \code{Interference.lean}, \code{Persistence.lean}, \code{Intensity.lean}, \code{Amplitude.lean}, \code{ReadoutBridge.lean}, and \code{WeightedIntensity.lean}. This version supersedes \href{https://doi.org/10.5281/zenodo.25767443}{v1.0} while retaining its original result and family DOI. Dependencies are pinned in the owner \code{lakefile.toml} and manifest. No LeanPool PR, LeanPool acceptance, journal peer review, or empirical confirmation is asserted.
+
+\section*{Declarations}
+AI assistance: ChatGPT and Codex assisted with drafting and formalization. The manuscript and original illustration are released under CC BY-NC-ND 4.0. The independently licensed software repository is unchanged.
+
+\begin{thebibliography}{9}
+\bibitem{comparison} A. J. Bracken and G. F. Melloy, Probability backflow and a new dimensionless quantum number, Journal of Physics A: Mathematical and General 27 (1994), 2197--2211. \href{https://doi.org/10.1088/0305-4470/27/6/040}{doi:10.1088/0305-4470/27/6/040}.
+\bibitem{native} Greg D. Partin, \href{https://github.com/gpartin/LeanBackflowDerivation/tree/295f968139b947175e52c32c5e420bd67a734324}{LeanBackflowDerivation, owner-verified exact revision}, 2026.
+\end{thebibliography}
+\end{document}
