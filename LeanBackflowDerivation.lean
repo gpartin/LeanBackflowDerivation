@@ -1,3 +1,3 @@
 module
 
-public import LeanBackflowDerivation.Intensity
+public import LeanBackflowDerivation.WeightedIntensity

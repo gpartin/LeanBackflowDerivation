@@ -17,6 +17,35 @@
    spatial intensity at every tick. Derive the spatial interference term on
    the same four-slice region, then prove its normalized intensity rises on
    the first tick while the action current points backward.
+5. Bound the difference between the staggered phase charge and the positive
+   spatial intensity using the exact two-root residual at each site and in the
+   four-slice region. This is a readout comparison, not an identification of
+   the two densities.
+6. Generalize the mode weight around 4/5 and certify an open interval with
+   persistent backward current and regional transfer across the existing
+   sixteen-tick observation window. Prove the regional spatial intensity
+   increases on the first committed tick throughout the same interval.
+
+Stages 5 and 6 are now kernel-checked in `ReadoutBridge`, `Amplitude`, and
+`WeightedIntensity`. The readout comparison bounds the difference between
+staggered phase charge and spatial intensity at every site and across the
+four-slice region. For every weight strictly between 799/1000 and 801/1000,
+the native right-cut current is negative through tick 16. The spatial
+intensity increase is certified for the first tick; no monotone intensity
+claim is made for the whole interval.
+
+The closest reused declarations for stages 5 and 6 are
+`C19SpeedLimit.synthesis_parseval` and `packet_native_step` at
+`b1d48f215dc5f649bb2c41dc993bbb6c33948c09`, `C19Wigner.root_eq_exp`
+at `85913c3715a2ef8f3e4dcc72bae81f32d5b13ca2`, and
+`LeanGauge.Matter.cross` and `flux` from C19Core
+`c4cc12f3c6b4e99cc7c6a2ce7bc9d0134d7729b7`. The existing project
+theorems `Backflow.compact_interval_backflow`, `backflow_weight_iff`, and
+`total_intensity_exact` are the compiled consumer applications. The new
+implications are a quantitative density comparison and a non-singleton
+weight window for the same signed current and committed history. The
+workspace discovery command ran against the local provider inventory;
+public refresh is unavailable while GitHub DNS fails.
 
 The observable is a per-transverse-site current and regional time-link
 matter charge on a periodic free transverse tangent sector. C19Core is

@@ -20,6 +20,8 @@ charges are stated per transverse site.
 | `forward_modes_at_tick` | Both occupied modes have positive individual current at every tick. |
 | `backflow_weight_iff` | The initial current reverses precisely when the fast-mode weight lies strictly between `sqrt(2) / 2` and `1`. |
 | `compact_interval_backflow` | At step size `1 / 1000000`, the right-cut signed transfer is at most `-N h / 8` and slab charge rises by at least `N h` for every `N ≤ 16`. |
+| `weighted_regional_readout_error` | Bounds the four-slice difference between staggered phase charge and spatial intensity by the exact two-root residual. |
+| `weighted_both_effects` | Every mode weight strictly between `799/1000` and `801/1000` has negative right-cut current through tick 16 and rising regional spatial intensity on the first tick. |
 
 The regional observable is the native staggered phase charge. The result concerns
 an exact periodic free tangent history. It leaves open an infinite-line
@@ -32,6 +34,12 @@ four-slice regional intensity and normalized regional intensity both rise
 while the selected plane current is negative. This is an independent spatial
 intensity statement for one finite tick. The phase-charge transfer theorem
 continues through sixteen ticks.
+
+The weighted packet is also proved to satisfy the same native recurrence and
+action-derived tangent equation. Its amplitude interval is open, so the
+backflow result is not tied to the single weight `4/5`. An exact readout
+identity and a uniform regional error bound quantify how the native
+time-link phase charge differs from spatial intensity.
 
 ## Verification
 

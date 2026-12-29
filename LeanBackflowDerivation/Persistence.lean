@@ -86,12 +86,12 @@ theorem line_chord {h : ℝ} (hs : StableBand h) (n : ℕ) (x : Axis) :
   have h₂ := root_power_chord hs fast n
   nlinarith only [h₁, h₂, mul_nonneg (Nat.cast_nonneg n : (0 : ℝ) ≤ n) hs.1.le]
 
-private theorem cross_absolute (u v : ℂ) :
+theorem cross_absolute (u v : ℂ) :
     |LeanGauge.Matter.cross u v| ≤ ‖u‖ * ‖v‖ := by
   unfold LeanGauge.Matter.cross
   exact (Complex.abs_im_le_norm (star u * v)).trans_eq (by rw [norm_mul, norm_star])
 
-private theorem cross_difference (a b c d : ℂ) :
+theorem cross_difference (a b c d : ℂ) :
     |LeanGauge.Matter.cross a b - LeanGauge.Matter.cross c d| ≤
         ‖a - c‖ * ‖b‖ + ‖c‖ * ‖b - d‖ := by
   rw [show LeanGauge.Matter.cross a b - LeanGauge.Matter.cross c d =
