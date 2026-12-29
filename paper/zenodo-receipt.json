@@ -1,0 +1,16 @@
+{
+  "id": 25767443,
+  "doi": "10.5281/zenodo.25767443",
+  "title": "Quantum Backflow at Native Ticks in a Reciprocal Cubic Lattice: Exact two-mode current reversal and finite-interval phase-charge balance in Lean 4",
+  "repo": "LeanBackflowDerivation",
+  "files": {
+    "Backflow-v1.pdf": "8d2eab688af869b98e11b687dea3ac2f",
+    "Backflow-v1.tex": "9c48e50766fd7cf93c468ce921d6e3cb",
+    "Backflow-illustration.png": "49e487ecfe778bac2d15f9268747e931"
+  },
+  "url": "https://doi.org/10.5281/zenodo.25767443",
+  "state": "verified_public",
+  "conceptdoi": "10.5281/zenodo.25767442",
+  "license": "cc-by-nc-nd-4.0",
+  "version": "1.0"
+}
