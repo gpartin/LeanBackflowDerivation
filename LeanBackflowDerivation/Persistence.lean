@@ -33,7 +33,8 @@ theorem root_chord {h : ℝ} (hs : StableBand h) (k : Site) :
   have hsq := Real.sq_sqrt hn
   rw [← Complex.normSq_eq_norm_sq]
   change Complex.normSq (harmonicPhaseStep h K - 1) = _
-  simp [Complex.normSq_apply, harmonicPhaseStep]
+  simp only [harmonicPhaseStep, normSq_apply, sub_re, one_re, sub_sub_cancel_left,
+    mul_neg, neg_mul, neg_neg, sub_im, one_im, sub_zero]
   unfold centeredPhaseRateSq at hsq ⊢
   linear_combination h ^ 2 * hsq
 

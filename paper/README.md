@@ -5,7 +5,7 @@
 - [Published version 1.1 DOI](https://doi.org/10.5281/zenodo.25770393)
 - [Stable concept DOI](https://doi.org/10.5281/zenodo.25767442)
 - [PDF](Backflow-v1.1.pdf), [LaTeX](Backflow-v1.1.tex), [illustration](Backflow-illustration.png)
-- [Exact owner-verified proof](https://github.com/gpartin/LeanBackflowDerivation/tree/295f968139b947175e52c32c5e420bd67a734324). No LeanPool submission or peer review at publication.
+- [Exact owner-verified proof](https://github.com/gpartin/LeanBackflowDerivation/tree/295f968139b947175e52c32c5e420bd67a734324). No LeanPool submission or peer review at publication. [LeanPool #1805](https://github.com/LeanPool/lean-pool/pull/1805) merged January 1, 2027 at 00:09:25 UTC; [accepted scope and parity](../LEANPOOL_ACCEPTANCE.md).
 
 Version 1.1 adds conserved specimen intensity, a first-tick regional intensity increase, a robust amplitude window with negative right current through tick 16, and an explicit charge-to-scaled-intensity residual bound. No Born-density identification, continuum backflow bound or nonlinear claim. The prior specimen result is retained.
 

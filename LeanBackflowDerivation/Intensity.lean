@@ -62,7 +62,9 @@ theorem total_intensity_exact {h : ℝ} (hs : StableBand h) (n : ℕ) :
 /-- The faster spatial mode has a strictly higher native squared frequency. -/
 theorem slow_modal_rate : modalRate 8 slow = 385 - 24 * diagonalPart := by
   rw [modalRate, c19_symbol_cos]
-  simp [slow, axial, momentum, diagonalPart]
+  simp only [momentum, slow, axial, Fin.isValue, Matrix.cons_val_zero, ZMod.val_neg_one,
+    Nat.cast_ofNat, Matrix.cons_val_one, ZMod.val_zero, CharP.cast_eq_zero, mul_zero,
+    zero_div, Real.cos_zero, Matrix.cons_val, mul_one, diagonalPart]
   rw [show 2 * Real.pi * (7 : ℝ) / 8 = 2 * Real.pi - Real.pi / 4 by ring,
     Real.cos_two_pi_sub, Real.cos_pi_div_four]
   ring
@@ -71,7 +73,9 @@ theorem fast_modal_rate : modalRate 8 fast = 385 := by
   rw [modalRate, c19_symbol_cos]
   have hv : ((-2 : ZMod 8).val : ℝ) = 6 := by
     exact_mod_cast (show (-2 : ZMod 8).val = 6 by decide)
-  simp [fast, axial, momentum, hv]
+  simp only [momentum, fast, axial, Fin.isValue, Matrix.cons_val_zero, hv, Nat.cast_ofNat,
+    Matrix.cons_val_one, ZMod.val_zero, CharP.cast_eq_zero, mul_zero, zero_div,
+    Real.cos_zero, Matrix.cons_val, mul_one]
   rw [show 2 * Real.pi * (6 : ℝ) / 8 = 2 * Real.pi - Real.pi / 2 by ring,
     Real.cos_two_pi_sub, Real.cos_pi_div_two]
   ring

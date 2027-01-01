@@ -75,7 +75,9 @@ theorem weighted_regional_intensity_rises {w : ℝ} (hw : 0 < w) :
   simp only [pow_zero, pow_one, star_one, mul_one]
   change 4 * (1 + w ^ 2) - 2 * w * (1 + (1 + 2 * diagonalPart : ℂ) * I).re <
     4 * (1 + w ^ 2) - 2 * w * ((1 + (1 + 2 * diagonalPart : ℂ) * I) * b).re
-  simp [Complex.mul_re, Complex.add_re]
+  simp only [add_re, one_re, mul_re, re_ofNat, ofReal_re, im_ofNat, ofReal_im,
+    mul_zero, sub_zero, I_re, add_im, one_im, mul_im, zero_mul, add_zero,
+    I_im, mul_one, sub_self, one_mul, zero_add, sub_lt_sub_iff_left]
   have hp : 0 < 1 + 2 * diagonalPart := by linarith
   have hsum : 0 < (1 - b.re) + (1 + 2 * diagonalPart) * b.im := by
     nlinarith [mul_pos hp hbi]
